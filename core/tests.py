@@ -854,3 +854,43 @@ class LotEtParkingTests(TestCase):
         self.assertContains(resp, "Ce champ est obligatoire.", count=2)
         user.refresh_from_db()
         self.assertEqual((user.lot, user.parking), ("A1", "P1"))
+
+
+class EmailUniqueTests(TestCase):
+    """Une même adresse e-mail ne peut servir qu'à un seul compte,
+    quelle que soit la casse, y compris comme identifiant de connexion."""
+
+    def setUp(self):
+        self.residence = Residence.objects.create(name="Les Saules")
+
+    def _join(self, email):
+        return self.client.post(reverse("join"), {
+            "invite_code": self.residence.invite_code,
+            "display_name": "Test",
+            "lot": "A1",
+            "parking": "P1",
+            "email": email,
+            "password1": "un-mot-de-passe-solide-123",
+            "password2": "un-mot-de-passe-solide-123",
+        })
+
+    def test_meme_email_refuse(self):
+        self._join("double@example.com")
+        self.client.logout()
+        resp = self._join("double@example.com")
+        self.assertContains(resp, "Un compte existe déjà avec cet email.")
+        self.assertEqual(User.objects.count(), 1)
+
+    def test_meme_email_casse_differente_refuse(self):
+        User.objects.create_user(username="Casse@Example.com", email="Casse@Example.com", password="x")
+        resp = self._join("casse@example.com")
+        self.assertContains(resp, "Un compte existe déjà avec cet email.")
+        self.assertEqual(User.objects.count(), 1)
+
+    def test_email_deja_utilise_comme_identifiant_refuse(self):
+        # L'identifiant de connexion est l'e-mail : il doit être vérifié aussi.
+        User.objects.create_user(username="pris@example.com", email="autre@example.com", password="x")
+        resp = self._join("pris@example.com")
+        self.assertContains(resp, "Un compte existe déjà avec cet email.")
+        self.assertEqual(User.objects.count(), 1)
+

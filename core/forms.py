@@ -1,6 +1,18 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
+from django.db.models import Q
 from .models import Residence, User
+
+
+def check_email_available(email, exclude_pk=None):
+    """L'e-mail sert d'identifiant de connexion : il ne doit être ni l'e-mail
+    ni l'identifiant d'un autre compte, sans tenir compte de la casse.
+    Renvoie l'e-mail en minuscules."""
+    email = email.lower()
+    others = User.objects.all() if exclude_pk is None else User.objects.exclude(pk=exclude_pk)
+    if others.filter(Q(email__iexact=email) | Q(username__iexact=email)).exists():
+        raise forms.ValidationError("Un compte existe déjà avec cet email.")
+    return email
 
 
 class JoinForm(UserCreationForm):
@@ -27,10 +39,7 @@ class JoinForm(UserCreationForm):
         return code
 
     def clean_email(self):
-        email = self.cleaned_data["email"].lower()
-        if User.objects.filter(email=email).exists():
-            raise forms.ValidationError("Un compte existe déjà avec cet email.")
-        return email
+        return check_email_available(self.cleaned_data["email"])
 
     def save(self, commit=True):
         user = super().save(commit=False)

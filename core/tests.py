@@ -27,6 +27,8 @@ class MembersCouncilTests(TestCase):
         return self.client.post(reverse("join"), {
             "invite_code": invite_code or self.residence.invite_code,
             "display_name": "Test",
+            "lot": "A1",
+            "parking": "P1",
             "email": email,
             "password1": "un-mot-de-passe-solide-123",
             "password2": "un-mot-de-passe-solide-123",
@@ -397,6 +399,8 @@ class PasswordValidatorTests(TestCase):
         return self.client.post(reverse("join"), {
             "invite_code": self.residence.invite_code,
             "display_name": "Test",
+            "lot": "A1",
+            "parking": "P1",
             "email": email,
             "password1": password1,
             "password2": password2 or password1,
@@ -632,6 +636,8 @@ class OpenRegistrationTests(TestCase):
         resp = self.client.post(reverse("join"), {
             "invite_code": residence.invite_code,
             "display_name": "Test",
+            "lot": "A1",
+            "parking": "P1",
             "email": "test@example.com",
             "password1": "un-mot-de-passe-solide-123",
             "password2": "un-mot-de-passe-solide-123",
@@ -802,3 +808,48 @@ class DemoPerimeterTests(TestCase):
         resp = self.client.get("/media/inexistant.jpg")
         self.assertNotIn("Cache-Control", resp)
 
+
+
+class LotEtParkingTests(TestCase):
+    """Le lot et la place de parking sont obligatoires pour un résident
+    (inscription et profil)."""
+
+    def setUp(self):
+        self.residence = Residence.objects.create(name="Les Érables")
+
+    def _join(self, **extra):
+        return self.client.post(reverse("join"), {
+            "invite_code": self.residence.invite_code,
+            "display_name": "Test",
+            "email": "lot@example.com",
+            "password1": "un-mot-de-passe-solide-123",
+            "password2": "un-mot-de-passe-solide-123",
+            **extra,
+        })
+
+    def test_inscription_sans_lot_refusee(self):
+        resp = self._join(parking="P07")
+        self.assertEqual(resp.status_code, 200)
+        self.assertFalse(User.objects.filter(email="lot@example.com").exists())
+
+    def test_inscription_sans_parking_refusee(self):
+        resp = self._join(lot="B12")
+        self.assertEqual(resp.status_code, 200)
+        self.assertFalse(User.objects.filter(email="lot@example.com").exists())
+
+    def test_inscription_avec_lot_et_parking(self):
+        resp = self._join(lot="B12", parking="P07")
+        self.assertEqual(resp.status_code, 302)
+        user = User.objects.get(email="lot@example.com")
+        self.assertEqual((user.lot, user.parking), ("B12", "P07"))
+
+    def test_profil_sans_lot_ni_parking_refuse_avec_message(self):
+        user = User.objects.create_user(
+            username="p@example.com", password="x",
+            residence=self.residence, display_name="P", lot="A1", parking="P1",
+        )
+        self.client.force_login(user)
+        resp = self.client.post(reverse("profile"), {"display_name": "P", "lot": "", "parking": ""})
+        self.assertContains(resp, "Ce champ est obligatoire.", count=2)
+        user.refresh_from_db()
+        self.assertEqual((user.lot, user.parking), ("A1", "P1"))

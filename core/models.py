@@ -27,6 +27,7 @@ class User(AbstractUser):
     residence = models.ForeignKey(Residence, on_delete=models.CASCADE, null=True, blank=True, related_name="members")
     display_name = models.CharField("Nom affiché", max_length=80)
     lot = models.CharField("Lot / appartement", max_length=30, blank=True)
+    parking = models.CharField("Place de parking", max_length=30, blank=True)
     notify_by_email = models.BooleanField("Recevoir des emails", default=True)
     notify_incidents = models.BooleanField("Incidents (nouveaux et suivis)", default=True)
     notify_alerts = models.BooleanField("Alertes de la résidence", default=True)

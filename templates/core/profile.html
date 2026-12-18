@@ -18,6 +18,16 @@
     <div>
       <label class="block text-sm font-medium mb-1.5">{{ form.lot.label }}</label>
       {{ form.lot }}
+      {% for error in form.lot.errors %}
+      <p class="text-sm text-red-600 mt-1.5">{{ error }}</p>
+      {% endfor %}
+    </div>
+    <div>
+      <label for="{{ form.parking.id_for_label }}" class="block text-sm font-medium mb-1.5">{{ form.parking.label }}</label>
+      {{ form.parking }}
+      {% for error in form.parking.errors %}
+      <p class="text-sm text-red-600 mt-1.5">{{ error }}</p>
+      {% endfor %}
     </div>
   </div>
 

@@ -23,7 +23,7 @@ class AdminUserCreateForm(UserCreationForm):
 
     class Meta:
         model = User
-        fields = ("email", "display_name", "lot", "residence")
+        fields = ("email", "display_name", "lot", "parking", "residence")
 
     email = forms.EmailField(label="Email", required=True)
 
@@ -55,10 +55,10 @@ class CustomUserAdmin(UserAdmin):
     add_form = AdminUserCreateForm
     form = AdminUserChangeForm
     list_display = ("display_name", "email", "lot", "residence", "is_staff")
-    fieldsets = UserAdmin.fieldsets + (("Résidence", {"fields": ("residence", "display_name", "lot", "notify_by_email")}),)
+    fieldsets = UserAdmin.fieldsets + (("Résidence", {"fields": ("residence", "display_name", "lot", "parking", "notify_by_email")}),)
     add_fieldsets = (
         (None, {
             "classes": ("wide",),
-            "fields": ("email", "display_name", "lot", "residence", "password1", "password2"),
+            "fields": ("email", "display_name", "lot", "parking", "residence", "password1", "password2"),
         }),
     )

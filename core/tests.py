@@ -894,3 +894,48 @@ class EmailUniqueTests(TestCase):
         self.assertContains(resp, "Un compte existe déjà avec cet email.")
         self.assertEqual(User.objects.count(), 1)
 
+
+class IdentifiantEgalEmailTests(TestCase):
+    """L'identifiant de connexion est l'e-mail ; seul l'admin Django peut le changer."""
+
+    def setUp(self):
+        from django.forms import modelform_factory
+        from .admin import AdminUserChangeForm
+        self.residence = Residence.objects.create(name="Les Pins")
+        self.user = User.objects.create_user(
+            username="ancien@example.com", email="ancien@example.com", password="x",
+            residence=self.residence, display_name="R", lot="A1", parking="P1",
+        )
+        self.form_class = modelform_factory(User, form=AdminUserChangeForm, fields=("email",))
+
+    def test_admin_change_email_identifiant_suit(self):
+        form = self.form_class(data={"email": "Nouveau@Example.com"}, instance=self.user)
+        self.assertTrue(form.is_valid(), form.errors)
+        form.save()
+        self.user.refresh_from_db()
+        self.assertEqual((self.user.username, self.user.email), ("nouveau@example.com", "nouveau@example.com"))
+
+    def test_admin_email_deja_pris_refuse(self):
+        User.objects.create_user(username="pris@example.com", email="pris@example.com", password="x")
+        form = self.form_class(data={"email": "PRIS@example.com"}, instance=self.user)
+        self.assertFalse(form.is_valid())
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.username, "ancien@example.com")
+
+    def test_admin_email_inchange_identifiant_conserve(self):
+        # Superuser créé par createsuperuser : identifiant distinct de l'e-mail, on n'y touche pas.
+        admin_user = User.objects.create_superuser(username="operateur", email="ancien@example.com", password="x")
+        form = self.form_class(data={"email": "ancien@example.com"}, instance=admin_user)
+        self.assertTrue(form.is_valid(), form.errors)
+        form.save()
+        admin_user.refresh_from_db()
+        self.assertEqual(admin_user.username, "operateur")
+
+    def test_resident_ne_peut_pas_changer_son_email(self):
+        self.client.force_login(self.user)
+        self.client.post(reverse("profile"), {
+            "display_name": "R", "lot": "A1", "parking": "P1",
+            "email": "pirate@example.com", "username": "pirate@example.com",
+        })
+        self.user.refresh_from_db()
+        self.assertEqual((self.user.username, self.user.email), ("ancien@example.com", "ancien@example.com"))

@@ -57,6 +57,7 @@ class MembersCouncilTests(TestCase):
         self._join("premier@example.com")
         resp = self.client.get(reverse("members_list"))
         self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, "Lot A1 · Parking P1")
 
     def test_promotion_et_retrait(self):
         self._join("premier@example.com")

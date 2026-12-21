@@ -1,5 +1,5 @@
 [project]
-name = "residalink"
+name = "lakour"
 version = "0.1.0"
 description = "Plateforme de vie quotidienne pour copropriétés"
 requires-python = ">=3.12"

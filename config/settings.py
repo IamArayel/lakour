@@ -1,5 +1,5 @@
 """
-Réglages Django — Residalink (nom de travail, à renommer).
+Réglages Django — Lakour.
 Toute la configuration sensible passe par des variables d'environnement.
 En local : aucune variable nécessaire, tout a un défaut raisonnable.
 """
@@ -149,7 +149,7 @@ AXES_HTTP_RESPONSE_CODE = 429
 # Par défaut True (mode SaaS multi-résidences).
 OPEN_REGISTRATION = os.environ.get("OPEN_REGISTRATION", "1") == "1"
 
-# URL publique de base (utilisée dans les liens des e-mails, ex. https://residalink.com).
+# URL publique de base (utilisée dans les liens des e-mails, ex. https://lakour.re).
 SITE_URL = os.environ.get("SITE_URL", "")
 
 # URL externe de don (lien "Offrir un café" sur la landing). Vide = lien masqué.

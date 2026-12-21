@@ -22,7 +22,7 @@ Deux endpoints publics exposés au monde entier sont sans protection contre l'au
 - Conséquences :
   - **bombardement** de la boîte de l'opérateur (`SIGNUP_NOTIFY_EMAIL`) ;
   - **relai d'e-mails** : un bot peut faire passer ses propres messages via l'infra
-    Residalink (délivérabilité Brevo / SPF-DKIM au profit de l'attaquant) ;
+    Lakour (délivérabilité Brevo / SPF-DKIM au profit de l'attaquant) ;
   - coût serveur (connexion SMTP par requête).
 
 À noter : le délai « 3 secondes » de `/contact/` n'est pas une vraie limitation de débit

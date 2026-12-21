@@ -2,7 +2,7 @@
 
 ## Problème
 
-En déploiement **résidence unique** (l'opérateur installe Residalink pour son propre
+En déploiement **résidence unique** (l'opérateur installe Lakour pour son propre
 immeuble), le parcours légitime d'un résident est :
 
 ```

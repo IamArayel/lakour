@@ -258,10 +258,12 @@ tailwind.config = { theme: { extend: {
         <i data-lucide="code" class="w-5 h-5 text-brand-600 shrink-0 mt-0.5"></i>
         <span class="text-neutral-600 leading-relaxed">Code ouvert sous licence AGPL v3 : auditable et auto-hébergeable.</span>
       </li>
+      {% if donate_url %}
       <li class="flex items-start gap-3">
         <i data-lucide="heart-handshake" class="w-5 h-5 text-brand-600 shrink-0 mt-0.5"></i>
         <span class="text-neutral-600 leading-relaxed">Financé par les dons, selon vos moyens.</span>
       </li>
+      {% endif %}
     </ul>
     {% if donate_url %}
     <div class="mt-8 text-center">

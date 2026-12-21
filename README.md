@@ -136,7 +136,9 @@ Vous pouvez aussi simplement [ouvrir une issue](../../issues/new) pour signaler 
 
 ## Licence
 
-Residalink est distribué sous licence **[GNU AGPL v3](LICENSE)**. Le code est libre : vous pouvez l'étudier, le modifier et l'héberger vous-même. Toute version déployée comme service doit rester ouverte, dans le même esprit.
+Lakour est distribué sous licence **[GNU AGPL v3](LICENSE)**. Le code est libre : vous pouvez l'étudier, le modifier et l'héberger vous-même. Toute version déployée comme service doit rester ouverte, dans le même esprit.
+
+Ce dépôt est un fork de [ka1t3/residalink](https://github.com/ka1t3/residalink), créé par Kite. Il est modifié par [IamArayel](https://github.com/IamArayel) depuis décembre 2026 ; l'historique git conserve la paternité de chaque contribution.
 
 ---
 

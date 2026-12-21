@@ -12,7 +12,7 @@ Il est pensé pour des résidents **peu à l'aise avec l'informatique** : la sim
 
 **Essayez-le ici : [residalink.com](https://residalink.com)**
 
-**Ce projet vit grâce à ses contributeurs — [venez contribuer](CONTRIBUTING.md) !** Vous pouvez aussi [soutenir le projet financièrement](https://liberapay.com/residalink/donate).
+**Ce projet vit grâce à ses contributeurs — [venez contribuer](CONTRIBUTING.md) !**
 
 ---
 

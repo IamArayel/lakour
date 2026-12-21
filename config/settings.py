@@ -153,7 +153,7 @@ OPEN_REGISTRATION = os.environ.get("OPEN_REGISTRATION", "1") == "1"
 SITE_URL = os.environ.get("SITE_URL", "")
 
 # URL externe de don (lien "Offrir un café" sur la landing). Vide = lien masqué.
-DONATE_URL = os.environ.get("DONATE_URL", "https://liberapay.com/residalink/donate")
+DONATE_URL = os.environ.get("DONATE_URL", "")
 
 X_FRAME_OPTIONS = "DENY"
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"

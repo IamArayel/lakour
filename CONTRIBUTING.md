@@ -2,7 +2,7 @@
 
 Merci de l'intérêt que vous portez au projet ! Cette page explique comment aider à construire **Residalink**, que ce soit par du code, des idées, des retours d'usage ou de la documentation. **Toute contribution compte**, et il n'est pas nécessaire d'être un développeur chevronné pour être utile.
 
-> **Residalink est un projet bénévole, gratuit et open source.** Il n'y a rien à vendre : le seul objectif est que l'outil serve vraiment à des résidences. Si vous souhaitez aider autrement que par du temps, vous pouvez [soutenir le projet financièrement](https://liberapay.com/residalink/donate).
+> **Lakour est un projet bénévole, gratuit et open source.** Il n'y a rien à vendre : le seul objectif est que l'outil serve vraiment à des résidences.
 
 ---
 

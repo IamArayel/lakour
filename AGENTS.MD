@@ -1,6 +1,6 @@
-# Residalink
+# Lakour
 
-SaaS de gestion **quotidienne** de copropriété (residalink.com), complémentaire au syndic. Il n'y a  **pas** de comptabilité, de juridique ni d'assemblées générales. Trois usages : signaler et suivre les incidents d'immeuble, communiquer entre voisins (mur), garder la mémoire de la résidence (contacts, infos pratiques, travaux). Cible : résidents peu à l'aise avec l'informatique → **la simplicité prime toujours sur la richesse fonctionnelle**.
+SaaS de gestion **quotidienne** de copropriété (lakour.re), complémentaire au syndic. Il n'y a  **pas** de comptabilité, de juridique ni d'assemblées générales. Trois usages : signaler et suivre les incidents d'immeuble, communiquer entre voisins (mur), garder la mémoire de la résidence (contacts, infos pratiques, travaux). Cible : résidents peu à l'aise avec l'informatique → **la simplicité prime toujours sur la richesse fonctionnelle**.
 
 Développeur unique. Projet open source sous **licence AGPL v3** (fichier `LICENSE`).
 
@@ -133,8 +133,8 @@ Ce pipeline a déjà causé des pertes de fichiers. Règles impératives :
 ## PWA
 
 - `static/manifest.json` + `static/sw.js` + icônes. Le **Service Worker est servi à la racine** (`/sw.js`) par une vue Django qui renvoie le JS avec l'en-tête `Service-Worker-Allowed: /` (nécessaire pour contrôler tout le site).
-- `sw.js` : **network-first**, ignore le cross-origin, cache nommé `resida-vN`.
-- **À chaque modification de `sw.js`, incrémenter le numéro de version du cache** (`resida-v2` → `v3`…), sinon les navigateurs des résidents gardent l'ancienne version.
+- `sw.js` : **network-first**, ignore le cross-origin, cache nommé `lakour-vN`.
+- **À chaque modification de `sw.js`, incrémenter le numéro de version du cache** (`lakour-v3` → `v4`…), sinon les navigateurs des résidents gardent l'ancienne version.
 
 ## Déploiement
 

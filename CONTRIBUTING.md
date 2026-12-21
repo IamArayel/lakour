@@ -1,14 +1,14 @@
-# Contribuer à Residalink
+# Contribuer à Lakour
 
-Merci de l'intérêt que vous portez au projet ! Cette page explique comment aider à construire **Residalink**, que ce soit par du code, des idées, des retours d'usage ou de la documentation. **Toute contribution compte**, et il n'est pas nécessaire d'être un développeur chevronné pour être utile.
+Merci de l'intérêt que vous portez au projet ! Cette page explique comment aider à construire **Lakour**, que ce soit par du code, des idées, des retours d'usage ou de la documentation. **Toute contribution compte**, et il n'est pas nécessaire d'être un développeur chevronné pour être utile.
 
-> **Residalink est un projet bénévole, gratuit et open source.** Il n'y a rien à vendre : le seul objectif est que l'outil serve vraiment à des résidences. Si vous souhaitez aider autrement que par du temps, vous pouvez [soutenir le projet financièrement](https://liberapay.com/residalink/donate).
+> **Lakour est un projet bénévole, gratuit et open source.** Il n'y a rien à vendre : le seul objectif est que l'outil serve vraiment à des résidences.
 
 ---
 
 ## Pour commencer : utilisez l'outil
 
-Avant tout, le plus utile est de **vous en servir**. Rendez-vous sur **[residalink.com](https://residalink.com)**, créez (ou demandez) une résidence, signalez un incident, publiez sur le mur, remplissez le carnet. Rien ne remplace le fait de vivre l'expérience d'un vrai utilisateur.
+Avant tout, le plus utile est de **vous en servir**. Rendez-vous sur **[lakour.re](https://lakour.re)**, créez (ou demandez) une résidence, signalez un incident, publiez sur le mur, remplissez le carnet. Rien ne remplace le fait de vivre l'expérience d'un vrai utilisateur.
 
 En l'utilisant, vous repérerez naturellement ce qui est confus, ce qui manque, ou ce qui pourrait être plus simple. **C'est exactement ce qu'on cherche.**
 
@@ -80,7 +80,7 @@ Le fichier **[`AGENTS.MD`](AGENTS.MD)** à la racine résume l'architecture, les
 
 ## Traductions
 
-Residalink est aujourd'hui en français. Si vous souhaitez le rendre disponible dans une autre langue, **ouvrez une issue** pour qu'on en discute et qu'on prépare le terrain ensemble.
+Lakour est aujourd'hui en français. Si vous souhaitez le rendre disponible dans une autre langue, **ouvrez une issue** pour qu'on en discute et qu'on prépare le terrain ensemble.
 
 ---
 

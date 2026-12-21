@@ -72,7 +72,7 @@ class IncidentPhotoPipelineTests(TestCase):
     fichiers resteraient orphelins sur disque)."""
 
     def setUp(self):
-        self._media_root = tempfile.mkdtemp(prefix="residalink-test-media-")
+        self._media_root = tempfile.mkdtemp(prefix="lakour-test-media-")
         self._media_override = override_settings(MEDIA_ROOT=self._media_root)
         self._media_override.enable()
         self.addCleanup(self._media_override.disable)

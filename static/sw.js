@@ -1,5 +1,5 @@
 // Service Worker minimal : network-first, repli hors-ligne sur la page d'accueil en cache.
-const CACHE = 'resida-v2';
+const CACHE = 'lakour-v3';
 const ASSETS = ['/'];
 
 self.addEventListener('install', e => {

@@ -2,23 +2,23 @@
 [![Django](https://img.shields.io/badge/Django-6-092E20?logo=django&logoColor=white)](https://www.djangoproject.com/)
 [![PWA](https://img.shields.io/badge/PWA-installable-5A0FC8)](https://web.dev/progressive-web-apps/)
 
-# Residalink
+# Lakour
 
 **La vie de votre immeuble/copro/résidence, enfin au clair.**
 
-Residalink est un outil **100 % gratuit et open source** pour gérer le quotidien d'une copropriété, signaler et suivre les incidents, échanger entre voisins, et garder la mémoire de la résidence. Il vient **en complément du syndic** : pas de comptabilité, pas de juridique, pas d'assemblées générales. Juste ce qui rend la vie d'un immeuble plus simple, au jour le jour.
+Lakour est un outil **100 % gratuit et open source** pour gérer le quotidien d'une copropriété, signaler et suivre les incidents, échanger entre voisins, et garder la mémoire de la résidence. Il vient **en complément du syndic** : pas de comptabilité, pas de juridique, pas d'assemblées générales. Juste ce qui rend la vie d'un immeuble plus simple, au jour le jour.
 
 Il est pensé pour des résidents **peu à l'aise avec l'informatique** : la simplicité prime toujours sur la richesse fonctionnelle.
 
-**Essayez-le ici : [residalink.com](https://residalink.com)**
+**Essayez-le ici : [lakour.re](https://lakour.re)**
 
-**Ce projet vit grâce à ses contributeurs — [venez contribuer](CONTRIBUTING.md) !** Vous pouvez aussi [soutenir le projet financièrement](https://liberapay.com/residalink/donate).
+**Ce projet vit grâce à ses contributeurs — [venez contribuer](CONTRIBUTING.md) !**
 
 ---
 
 ## Ce que ça fait
 
-Residalink s'organise autour de trois modules, activables par résidence.
+Lakour s'organise autour de trois modules, activables par résidence.
 
 ### Le suivi des incidents
 
@@ -38,7 +38,7 @@ Et aussi : **recherche globale**, **notifications e-mail** désactivables, **app
 
 ## Sous le capot
 
-Residalink est un **monolithe Django modulaire**, multi-résidences (chaque résidence a son espace privé, isolé par `residence_id`).
+Lakour est un **monolithe Django modulaire**, multi-résidences (chaque résidence a son espace privé, isolé par `residence_id`).
 
 | Brique | Choix |
 | --- | --- |
@@ -56,7 +56,7 @@ Residalink est un **monolithe Django modulaire**, multi-résidences (chaque rés
 
 ## Lancer le projet en local
 
-1. **Forkez** ce dépôt, `git clone`-le, et entrez dans le dossier `residalink`.
+1. **Forkez** ce dépôt, `git clone`-le, et entrez dans le dossier `lakour`.
 2. Installez **Python 3.12+** et **[uv](https://docs.astral.sh/uv/getting-started/installation/)**.
 3. Installez les dépendances :
    ```bash
@@ -103,14 +103,14 @@ En développement, des valeurs par défaut suffisent. En production, définissez
 | `SIGNUP_NOTIFY_EMAIL` | Destinataire des demandes de création de résidence |
 | `ERROR_NOTIFY_EMAIL` | Destinataire des alertes d'erreur 500 |
 | `OPEN_REGISTRATION` | `0` pour masquer le parcours « créer une résidence » (mode résidence unique) |
-| `DONATE_URL` | URL du lien de don (défaut Liberapay ; vide = masqué) |
+| `DONATE_URL` | URL du lien de don (vide = masqué, valeur par défaut) |
 
 ---
 
 ## Structure du projet
 
 ```
-residalink/
+lakour/
 ├── config/        # Configuration Django (settings, urls)
 ├── core/          # Résidences, comptes, rôles, recherche, middlewares, PWA
 ├── incidents/     # Signalements, catégories, suivi, photos
@@ -136,7 +136,9 @@ Vous pouvez aussi simplement [ouvrir une issue](../../issues/new) pour signaler 
 
 ## Licence
 
-Residalink est distribué sous licence **[GNU AGPL v3](LICENSE)**. Le code est libre : vous pouvez l'étudier, le modifier et l'héberger vous-même. Toute version déployée comme service doit rester ouverte, dans le même esprit.
+Lakour est distribué sous licence **[GNU AGPL v3](LICENSE)**. Le code est libre : vous pouvez l'étudier, le modifier et l'héberger vous-même. Toute version déployée comme service doit rester ouverte, dans le même esprit.
+
+Ce dépôt est un fork de [ka1t3/residalink](https://github.com/ka1t3/residalink), créé par Kite. Il est modifié par [IamArayel](https://github.com/IamArayel) depuis décembre 2026 ; l'historique git conserve la paternité de chaque contribution.
 
 ---
 

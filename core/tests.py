@@ -159,7 +159,7 @@ class JoinDemoFlowTests(TestCase):
 @override_settings(
     EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend",
     DEFAULT_FROM_EMAIL="Ma Résidence <no-reply@example.com>",
-    SIGNUP_NOTIFY_EMAIL="admin@residalink.com",
+    SIGNUP_NOTIFY_EMAIL="admin@lakour.re",
 )
 class ContactFormTests(TestCase):
 

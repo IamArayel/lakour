@@ -199,7 +199,7 @@ def residence_request(request):
         f"Message : {message or '—'}\n"
     )
     EmailMessage(
-        subject=f"[Residalink] Demande de résidence — {name}",
+        subject=f"[Lakour] Demande de résidence — {name}",
         body=corps,
         from_email=settings.DEFAULT_FROM_EMAIL,
         to=[getattr(settings, "SIGNUP_NOTIFY_EMAIL", settings.DEFAULT_FROM_EMAIL)],
@@ -249,7 +249,7 @@ def contact(request):
                     )
                     try:
                         EmailMessage(
-                            subject=f"[Residalink] Message de contact — {nom}",
+                            subject=f"[Lakour] Message de contact — {nom}",
                             body=corps,
                             from_email=settings.DEFAULT_FROM_EMAIL,
                             to=[getattr(settings, "SIGNUP_NOTIFY_EMAIL", settings.DEFAULT_FROM_EMAIL)],
@@ -420,7 +420,7 @@ def _notify_operator_500(request, signature, exc_type, exc_value, exc_tb):
         + "".join(traceback.format_exception(exc_type, exc_value, exc_tb))
     )
     EmailMessage(
-        subject=f"[Residalink] Erreur 500 — {request.path}",
+        subject=f"[Lakour] Erreur 500 — {request.path}",
         body=corps,
         from_email=settings.DEFAULT_FROM_EMAIL,
         to=[settings.ERROR_NOTIFY_EMAIL],
